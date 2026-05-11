@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aps</title>
+
+    <style>
+        :root{
+            --cor-fundo:#04261E;
+            --cor-fundo-2:#F2EDD5;
+            --cor-titulo:#E7390D;
+            --cor-fonte:#E7390D;
+            --cor-botao:#084A24;
+            --cor-botao-2:#028183;
+        }
+
+        body{
+            background-color: var(--cor-fundo);
+        }
+
+        .container{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-width: 50%;
+            min-height: 50%;
+        }
+
+        form{
+            background-color: var(--cor-fundo-2);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-direction: column;
+            color: var(--cor-fonte);
+            min-height: 50%;
+            min-width: 20%;
+            padding: 30px;
+            margin: 20px;
+            border-radius: 10px;
+            font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif
+        }
+
+        .confirmar{
+            display: flex;
+            justify-content: space-between;
+        }
+
+        #resultado{
+            background-color: white;
+            margin:20px;
+            padding: 20px;
+            border-radius: 5px;
+        }
+
+        h1{
+            color: var(--cor-titulo);
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        }
+
+        input{
+            margin:  5px;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        p{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: white;
+            border-radius: 5px;
+            padding: 5px;
+            margin-right: 5px;
+        }
+
+        button{
+            background-color: var(--cor-botao);
+            color: var(--cor-fonte);
+            margin: 10px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        button:hover{
+            background-color: var(--cor-botao-2);
+        }
+
+        button:active{
+            transform: scale(0.95);
+        }
+
+
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h1>APS Lógica Matemática</h1>
+
+        <form id="formulario">
+            <input type="text" placeholder="senha" id="senha">
+            <input type="number" placeholder="idade" id="idade">
+
+            <div class="confirmar">
+                <p>admin<input type="checkbox" id="admin"></p>
+                <button type="submit">confirmar</button>
+            </div>
+            
+            <div id="resultado">resultado aqui!</div>
+
+        </form>
+    </main>
+
+    <script>
+        //formulário
+        const form = document.getElementById("formulario")
+
+        form.addEventListener("submit",function (event){
+            //impede que a página recarregue
+            event.preventDefault()
+
+            //valores passados no formulário
+            const senha = document.getElementById("senha").value
+            const idade = Number(document.getElementById("idade").value)
+            const admin = document.getElementById("admin")
+
+            const senha_correta = "senha";
+            const maior_de_idade = idade >= 18;
+
+            //resultado 
+            const resultado = document.getElementById("resultado");
+
+            //proposição (s ^ i) v (i ^ a)
+            if((senha == senha_correta && maior_de_idade) || (maior_de_idade && admin.checked)){
+                resultado.innerText = "você tem acesso!";
+            }
+            else{
+                resultado.innerText = "você não tem acesso!";
+            }
+        })
+    </script>
+</body>
+</html>
